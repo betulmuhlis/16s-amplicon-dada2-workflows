@@ -1,0 +1,17 @@
+# Sequence data — fetch from ENA/SRA by accession, never commit
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fasta.gz
+
+# Results held back until publication
+results/
+*.biom
+*.rds
+
+# Local noise
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db

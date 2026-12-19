@@ -1,0 +1,732 @@
+{
+    "a_galaxy_workflow": "true",
+    "annotation": "PRJNA588467 | 54 x 16S run (library_name '18S_' ile BASLAMAYANLAR) | trimLeft 0/0 | truncLen 240/200 | ASV uzunluk filtresi 250-256 bp. 90 run'in 36'si 18S'tir. Filtre: 18S_ olanlari AT (36 run). 16S_ ile baslayanlar 51, ayrica CTWA-1/2/3 su ornekleri de 16S olup toplam 54 eder. experiment_title hepsine '16S amplicon' der; library_name on ekine gore suzun.",
+    "comments": [],
+    "format-version": "0.1",
+    "name": "Tez DADA2 - PRJNA588467 (imported from uploaded file)",
+    "steps": {
+        "0": {
+            "annotation": "Okuma DEGIL. SILVA egitim setini buraya yukleyin.",
+            "content_id": null,
+            "errors": null,
+            "id": 0,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "Okuma DEGIL. SILVA egitim setini buraya yukleyin.",
+                    "name": "SILVA_v138_2_trainset"
+                }
+            ],
+            "label": "SILVA_v138_2_trainset",
+            "name": "Input dataset",
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 0
+            },
+            "tool_id": null,
+            "tool_state": "{\"optional\": false, \"tag\": null}",
+            "tool_version": null,
+            "type": "data_input",
+            "uuid": "eaa52819-be1d-41fa-b212-9a713cea8b4d",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "1": {
+            "annotation": "PRJNA588467 | 54 x 16S run (library_name '18S_' ile BASLAMAYANLAR) | trimLeft 0/0 | truncLen 240/200 | ASV uzunluk filtresi 250-256 bp. 90 run'in 36'si 18S'tir. Filtre: 18S_ olanlari AT (36 run). 16S_ ile baslayanlar 51, ayrica CTWA-1/2/3 su ornekleri de 16S olup toplam 54 eder. experiment_title hepsine '16S amplicon' der; library_name on ekine gore suzun.",
+            "content_id": null,
+            "errors": null,
+            "id": 1,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "PRJNA588467 | 54 x 16S run (library_name '18S_' ile BASLAMAYANLAR) | trimLeft 0/0 | truncLen 240/200 | ASV uzunluk filtresi 250-256 bp. 90 run'in 36'si 18S'tir. Filtre: 18S_ olanlari AT (36 run). 16S_ ile baslayanlar 51, ayrica CTWA-1/2/3 su ornekleri de 16S olup toplam 54 eder. experiment_title hepsine '16S amplicon' der; library_name on ekine gore suzun.",
+                    "name": "PRJNA588467_reads"
+                }
+            ],
+            "label": "PRJNA588467_reads",
+            "name": "Input dataset collection",
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 120
+            },
+            "tool_id": null,
+            "tool_state": "{\"optional\": false, \"tag\": null, \"collection_type\": \"list:paired\", \"fields\": null, \"column_definitions\": null}",
+            "tool_version": null,
+            "type": "data_collection_input",
+            "uuid": "e17dbecf-55e9-4df4-ab05-d370abd2b10a",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "2": {
+            "annotation": "",
+            "content_id": "__APPLY_RULES__",
+            "errors": null,
+            "id": 2,
+            "input_connections": {
+                "input": {
+                    "id": 1,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "Apply rules",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "input"
+                }
+            ],
+            "position": {
+                "left": 220,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "__APPLY_RULES__",
+            "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"rules\": {\"mapping\": [{\"columns\": [0], \"type\": \"list_identifiers\"}, {\"columns\": [1], \"type\": \"paired_identifier\"}], \"rules\": [{\"type\": \"add_column_metadata\", \"value\": \"identifier0\"}, {\"type\": \"add_column_metadata\", \"value\": \"identifier1\"}, {\"numeric\": false, \"target_column\": 0, \"type\": \"sort\"}]}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.1.0",
+            "type": "tool",
+            "uuid": "044d35a5-c4ae-45d3-bb3a-c877823088de",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "3": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile/1.38.0+galaxy3",
+            "errors": null,
+            "id": 3,
+            "input_connections": {
+                "batch_cond|paired_cond|reads": {
+                    "id": 2,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: plotQualityProfile",
+            "outputs": [
+                {
+                    "name": "output_fwd",
+                    "type": "pdf"
+                },
+                {
+                    "name": "output_rev",
+                    "type": "pdf"
+                }
+            ],
+            "position": {
+                "left": 440,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "1b969ca2ef94",
+                "name": "dada2_plotqualityprofile",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"batch_cond\": {\"batch_select\": \"joint\", \"__current_case__\": 0, \"paired_cond\": {\"paired_select\": \"paired\", \"__current_case__\": 0, \"reads\": {\"__class__\": \"ConnectedValue\"}}, \"aggregate\": true}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"n\": \"10000000\", \"output_quality_data\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "02bdd961-f50c-424a-8259-2dcf11b566f5",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "4": {
+            "annotation": "trimLeft 0/0, truncLen 240/200. Kural: truncLen toplami - trimLeft toplami &gt;= 265.",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_filterandtrim/dada2_filterAndTrim/1.38.0+galaxy3",
+            "errors": null,
+            "id": 4,
+            "input_connections": {
+                "paired_cond|reads": {
+                    "id": 2,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [
+                {
+                    "description": "runtime parameter for tool dada2: filterAndTrim",
+                    "name": "paired_cond"
+                }
+            ],
+            "label": null,
+            "name": "dada2: filterAndTrim",
+            "outputs": [
+                {
+                    "name": "paired_output",
+                    "type": "input"
+                },
+                {
+                    "name": "outtab",
+                    "type": "tabular"
+                }
+            ],
+            "position": {
+                "left": 440,
+                "top": 120
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_filterandtrim/dada2_filterAndTrim/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "23b2d398b1af",
+                "name": "dada2_filterandtrim",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"filter\": {\"maxLen\": null, \"minLen\": \"20\", \"maxN\": \"0\", \"minQ\": \"0\", \"maxEE\": \"2\"}, \"orientFwd\": \"\", \"output_statistics\": true, \"paired_cond\": {\"paired_select\": \"paired\", \"__current_case__\": 0, \"reads\": {\"__class__\": \"ConnectedValue\"}}, \"rmPhiX\": true, \"rmlowcomplex\": \"0\", \"seprev_cond\": {\"seprev_select\": \"yes\", \"__current_case__\": 1, \"trim\": {\"truncQ\": \"2\", \"trimLeft\": \"0\", \"trimRight\": \"0\", \"truncLen\": \"200\"}, \"filter\": {\"maxLen\": null, \"minLen\": \"20\", \"maxN\": \"0\", \"minQ\": \"0\", \"maxEE\": \"2\"}}, \"trim\": {\"truncQ\": \"2\", \"trimLeft\": \"0\", \"trimRight\": \"0\", \"truncLen\": \"240\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "8d2717c4-1a7d-41a8-9a7e-2bf016d54070",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "5": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile/1.38.0+galaxy3",
+            "errors": null,
+            "id": 5,
+            "input_connections": {
+                "batch_cond|paired_cond|reads": {
+                    "id": 4,
+                    "output_name": "paired_output"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: plotQualityProfile",
+            "outputs": [
+                {
+                    "name": "output_fwd",
+                    "type": "pdf"
+                },
+                {
+                    "name": "output_rev",
+                    "type": "pdf"
+                }
+            ],
+            "position": {
+                "left": 660,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "1b969ca2ef94",
+                "name": "dada2_plotqualityprofile",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"batch_cond\": {\"batch_select\": \"joint\", \"__current_case__\": 0, \"paired_cond\": {\"paired_select\": \"paired\", \"__current_case__\": 0, \"reads\": {\"__class__\": \"ConnectedValue\"}}, \"aggregate\": true}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"n\": \"1000000\", \"output_quality_data\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "6c60e68d-c381-4e86-b309-5f69f73fc15f",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "6": {
+            "annotation": "",
+            "content_id": "__UNZIP_COLLECTION__",
+            "errors": null,
+            "id": 6,
+            "input_connections": {
+                "input": {
+                    "id": 4,
+                    "output_name": "paired_output"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "Unzip collection",
+            "outputs": [
+                {
+                    "name": "forward",
+                    "type": "input"
+                },
+                {
+                    "name": "reverse",
+                    "type": "input"
+                }
+            ],
+            "position": {
+                "left": 660,
+                "top": 120
+            },
+            "post_job_actions": {},
+            "tool_id": "__UNZIP_COLLECTION__",
+            "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.0.0",
+            "type": "tool",
+            "uuid": "b96209b7-df02-4218-9349-880c29085baf",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "7": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors/1.38.0+galaxy3",
+            "errors": null,
+            "id": 7,
+            "input_connections": {
+                "fls": {
+                    "id": 6,
+                    "output_name": "forward"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: learnErrors",
+            "outputs": [
+                {
+                    "name": "errors",
+                    "type": "dada2_errorrates"
+                },
+                {
+                    "name": "plot",
+                    "type": "pdf"
+                }
+            ],
+            "position": {
+                "left": 880,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "d1a003b4d2e2",
+                "name": "dada2_learnerrors",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"advanced\": {\"errfoo\": \"loessErrfun\", \"quality_bins\": \"\", \"randomize\": false, \"maxconsist\": \"10\", \"omegac\": \"0.0\"}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"fls\": {\"__class__\": \"ConnectedValue\"}, \"nbases\": \"8\", \"plotopt\": {\"obs\": true, \"err_out\": true, \"err_in\": false, \"nominalQ\": true}, \"seed\": \"42\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "3380664c-e85b-42fe-8b3d-9dad5f3f9fe5",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "8": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors/1.38.0+galaxy3",
+            "errors": null,
+            "id": 8,
+            "input_connections": {
+                "fls": {
+                    "id": 6,
+                    "output_name": "reverse"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: learnErrors",
+            "outputs": [
+                {
+                    "name": "errors",
+                    "type": "dada2_errorrates"
+                },
+                {
+                    "name": "plot",
+                    "type": "pdf"
+                }
+            ],
+            "position": {
+                "left": 880,
+                "top": 120
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "d1a003b4d2e2",
+                "name": "dada2_learnerrors",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"advanced\": {\"errfoo\": \"loessErrfun\", \"quality_bins\": \"\", \"randomize\": false, \"maxconsist\": \"10\", \"omegac\": \"0.0\"}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"fls\": {\"__class__\": \"ConnectedValue\"}, \"nbases\": \"8\", \"plotopt\": {\"obs\": true, \"err_out\": true, \"err_in\": false, \"nominalQ\": true}, \"seed\": \"42\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "9cabc190-179f-44de-b42f-952230aca1a7",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "9": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada/1.38.0+galaxy3",
+            "errors": null,
+            "id": 9,
+            "input_connections": {
+                "batch_cond|derep": {
+                    "id": 6,
+                    "output_name": "forward"
+                },
+                "err": {
+                    "id": 7,
+                    "output_name": "errors"
+                }
+            },
+            "inputs": [
+                {
+                    "description": "runtime parameter for tool dada2: dada",
+                    "name": "batch_cond"
+                }
+            ],
+            "label": null,
+            "name": "dada2: dada",
+            "outputs": [
+                {
+                    "name": "data_collection",
+                    "type": "input"
+                }
+            ],
+            "position": {
+                "left": 1100,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "e510329b16f0",
+                "name": "dada2_dada",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"advanced\": {\"enable\": \"no\", \"__current_case__\": 1}, \"batch_cond\": {\"batch_select\": \"no\", \"__current_case__\": 1, \"derep\": {\"__class__\": \"ConnectedValue\"}, \"pool\": \"FALSE\"}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"err\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "7ead63d1-96fe-45fa-8b14-622641121662",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "10": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada/1.38.0+galaxy3",
+            "errors": null,
+            "id": 10,
+            "input_connections": {
+                "batch_cond|derep": {
+                    "id": 6,
+                    "output_name": "reverse"
+                },
+                "err": {
+                    "id": 8,
+                    "output_name": "errors"
+                }
+            },
+            "inputs": [
+                {
+                    "description": "runtime parameter for tool dada2: dada",
+                    "name": "batch_cond"
+                }
+            ],
+            "label": null,
+            "name": "dada2: dada",
+            "outputs": [
+                {
+                    "name": "data_collection",
+                    "type": "input"
+                }
+            ],
+            "position": {
+                "left": 1100,
+                "top": 120
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "e510329b16f0",
+                "name": "dada2_dada",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"advanced\": {\"enable\": \"no\", \"__current_case__\": 1}, \"batch_cond\": {\"batch_select\": \"no\", \"__current_case__\": 1, \"derep\": {\"__class__\": \"ConnectedValue\"}, \"pool\": \"FALSE\"}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"err\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "6f296528-f305-4b79-a066-8e01a92225b7",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "11": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_mergepairs/dada2_mergePairs/1.38.0+galaxy3",
+            "errors": null,
+            "id": 11,
+            "input_connections": {
+                "dadaF": {
+                    "id": 9,
+                    "output_name": "data_collection"
+                },
+                "dadaR": {
+                    "id": 10,
+                    "output_name": "data_collection"
+                },
+                "derepF": {
+                    "id": 6,
+                    "output_name": "forward"
+                },
+                "derepR": {
+                    "id": 6,
+                    "output_name": "reverse"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: mergePairs",
+            "outputs": [
+                {
+                    "name": "merged",
+                    "type": "dada2_mergepairs"
+                }
+            ],
+            "position": {
+                "left": 1320,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_mergepairs/dada2_mergePairs/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "b4a21f7f465e",
+                "name": "dada2_mergepairs",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"dadaF\": {\"__class__\": \"ConnectedValue\"}, \"dadaR\": {\"__class__\": \"ConnectedValue\"}, \"derepF\": {\"__class__\": \"ConnectedValue\"}, \"derepR\": {\"__class__\": \"ConnectedValue\"}, \"justConcatenate\": false, \"maxMismatch\": \"0\", \"minOverlap\": \"12\", \"output_details\": false, \"trimOverhang\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "008152c8-8f3b-4db4-bb86-77789211d8a5",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "12": {
+            "annotation": "V4 icin 250-256 bp disindaki ASV'ler birlesme artefaktidir.",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_makesequencetable/dada2_makeSequenceTable/1.38.0+galaxy3",
+            "errors": null,
+            "id": 12,
+            "input_connections": {
+                "samples": {
+                    "id": 11,
+                    "output_name": "merged"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: makeSequenceTable",
+            "outputs": [
+                {
+                    "name": "stable",
+                    "type": "dada2_sequencetable"
+                },
+                {
+                    "name": "plot_output",
+                    "type": "pdf"
+                }
+            ],
+            "position": {
+                "left": 1540,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_makesequencetable/dada2_makeSequenceTable/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "d37ad8920437",
+                "name": "dada2_makesequencetable",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"filter_cond\": {\"filter_select\": \"minmax\", \"__current_case__\": 1, \"min\": \"250\", \"max\": \"256\"}, \"orderBy\": \"abundance\", \"plot\": true, \"samples\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "42703e40-a84c-4640-a8d4-aea9c12d62e4",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "13": {
+            "annotation": "Bu ciktiyi indirin -&gt; R'de mergeSequenceTables girdisi.",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_removebimeradenovo/dada2_removeBimeraDenovo/1.38.0+galaxy3",
+            "errors": null,
+            "id": 13,
+            "input_connections": {
+                "unqs": {
+                    "id": 12,
+                    "output_name": "stable"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: removeBimeraDenovo",
+            "outputs": [
+                {
+                    "name": "stable_uniques",
+                    "type": "dada2_uniques"
+                },
+                {
+                    "name": "stable_mergepairs",
+                    "type": "dada2_mergepairs"
+                },
+                {
+                    "name": "stable_sequencetable",
+                    "type": "dada2_sequencetable"
+                }
+            ],
+            "position": {
+                "left": 1760,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_removebimeradenovo/dada2_removeBimeraDenovo/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "6a8ed6e9caa3",
+                "name": "dada2_removebimeradenovo",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"advanced\": {\"minFoldParentOverAbundance\": null, \"minParentAbundance\": null}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"method\": \"consensus\", \"unqs\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "8e1f0955-d81b-4088-861e-a868d79de322",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "PRJNA588467_seqtab_nochim",
+                    "output_name": "stable_sequencetable",
+                    "uuid": "96d91280-54f7-4073-9017-478c3234e1d0"
+                }
+            ]
+        },
+        "14": {
+            "annotation": "track tablosu - teze girecek.",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_seqcounts/dada2_seqCounts/1.38.0+galaxy3",
+            "errors": null,
+            "id": 14,
+            "input_connections": {
+                "inrep_0|input": {
+                    "id": 4,
+                    "output_name": "outtab"
+                },
+                "inrep_1|input": {
+                    "id": 9,
+                    "output_name": "data_collection"
+                },
+                "inrep_2|input": {
+                    "id": 10,
+                    "output_name": "data_collection"
+                },
+                "inrep_3|input": {
+                    "id": 11,
+                    "output_name": "merged"
+                },
+                "inrep_4|input": {
+                    "id": 12,
+                    "output_name": "stable"
+                },
+                "inrep_5|input": {
+                    "id": 13,
+                    "output_name": "stable_sequencetable"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "dada2: sequence counts",
+            "outputs": [
+                {
+                    "name": "counts",
+                    "type": "tabular"
+                }
+            ],
+            "position": {
+                "left": 1980,
+                "top": 0
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_seqcounts/dada2_seqCounts/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "635ee6ce366d",
+                "name": "dada2_seqcounts",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"inrep\": [{\"__index__\": 0, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"FiltTrim\"}, {\"__index__\": 1, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"Dada Fwd\"}, {\"__index__\": 2, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"Dada Rev\"}, {\"__index__\": 3, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"MakePairs\"}, {\"__index__\": 4, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"SeqTab\"}, {\"__index__\": 5, \"input\": {\"__class__\": \"ConnectedValue\"}, \"name\": \"Bimera\"}], \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "ed673708-543d-4644-880e-84066e8665a6",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "PRJNA588467_track",
+                    "output_name": "counts",
+                    "uuid": "7cb194a1-1a7c-467a-b6b7-4fd7952d5e5f"
+                }
+            ]
+        },
+        "15": {
+            "annotation": "Bu ciktiyi indirin -&gt; R'de taksonomi tablosu.",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_assigntaxonomyaddspecies/dada2_assignTaxonomyAddspecies/1.38.0+galaxy3",
+            "errors": null,
+            "id": 15,
+            "input_connections": {
+                "reference_cond|refFasta": {
+                    "id": 0,
+                    "output_name": "output"
+                },
+                "seqs": {
+                    "id": 13,
+                    "output_name": "stable_sequencetable"
+                }
+            },
+            "inputs": [
+                {
+                    "description": "runtime parameter for tool dada2: assignTaxonomy and addSpecies",
+                    "name": "reference_cond"
+                }
+            ],
+            "label": null,
+            "name": "dada2: assignTaxonomy and addSpecies",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "tabular"
+                }
+            ],
+            "position": {
+                "left": 1980,
+                "top": 120
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/dada2_assigntaxonomyaddspecies/dada2_assignTaxonomyAddspecies/1.38.0+galaxy3",
+            "tool_shed_repository": {
+                "changeset_revision": "e26caf9a3e7e",
+                "name": "dada2_assigntaxonomyaddspecies",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"__input_ext\": \"input\", \"addSpecies_cond\": {\"addSpecies_select\": \"FALSE\", \"__current_case__\": 0}, \"chromInfo\": \"/opt/galaxy/tool-data/shared/ucsc/chrom/?.len\", \"minBoot\": \"50\", \"outputBootstraps\": false, \"reference_cond\": {\"reference_select\": \"history\", \"__current_case__\": 1, \"refFasta\": {\"__class__\": \"ConnectedValue\"}, \"taxLevels\": \"Kingdom,Phylum,Class,Order,Family,Genus\"}, \"seed\": null, \"seqs\": {\"__class__\": \"ConnectedValue\"}, \"tryRC\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.38.0+galaxy3",
+            "type": "tool",
+            "uuid": "08f2c5cc-b0fd-4522-bfc0-ecd850888232",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "PRJNA588467_taxonomy",
+                    "output_name": "output",
+                    "uuid": "9bf725f5-91de-4767-9bd8-16d3a6f45f00"
+                }
+            ]
+        }
+    },
+    "tags": [],
+    "uuid": "ef53d823-ad47-4456-9e68-e383920e0e28",
+    "version": 0
+}
