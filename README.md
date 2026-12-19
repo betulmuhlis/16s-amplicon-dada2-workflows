@@ -134,4 +134,5 @@ This repository documents how the analysis was built, not what it found.
 
 ## Licence
 
-MIT, following the upstream IWC workflow. See `LICENSE`.
+MIT, following the upstream IWC workflow, which is also MIT licensed
+(Copyright (c) Matthias Bernt / UFZ Leipzig). See `LICENSE`.
